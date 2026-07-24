@@ -19,9 +19,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::resource('patients', PatientController::class);
-    Route::resource('polyclinics', PolyclinicController::class);
-    Route::resource('registrations', RegistrationController::class);
+    Route::resource('pasien', PatientController::class)
+        ->parameters(['pasien' => 'patient'])
+        ->names('patients');
+    Route::resource('klinik', PolyclinicController::class)
+        ->parameters(['klinik' => 'polyclinic'])
+        ->names('polyclinics');
+    Route::resource('pendaftaran', RegistrationController::class)
+        ->parameters(['pendaftaran' => 'registration'])
+        ->names('registrations');
 });
 
 require __DIR__ . '/auth.php';
